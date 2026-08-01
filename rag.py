@@ -122,4 +122,11 @@ def ask_question(question):
 
     chain = get_rag_chain()
 
-    return chain.invoke(question)
+    answer = chain.invoke(question)
+
+    docs = get_retriever().invoke(question)
+
+    return {
+        "answer": answer,
+        "sources": docs
+    }

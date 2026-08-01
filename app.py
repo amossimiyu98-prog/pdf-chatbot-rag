@@ -56,10 +56,6 @@ if process and uploaded_file:
 
     st.divider()
 
-# -----------------------------
-# Ask Questions
-# -----------------------------
-
 if os.path.exists("vectorstore"):
 
     st.divider()
@@ -73,8 +69,22 @@ if os.path.exists("vectorstore"):
             st.warning("Please enter a question.")
 
         else:
+
             with st.spinner("Thinking..."):
                 response = ask_question(question)
 
             st.success("Answer")
-            st.write(response)
+            st.write(response["answer"])
+
+            st.divider()
+            st.subheader("📚 Sources")
+
+            for i, doc in enumerate(response["sources"], start=1):
+
+                page = doc.metadata.get("page", "Unknown")
+
+                if isinstance(page, int):
+                    page += 1
+
+                st.markdown(f"### Source {i} (Page {page})")
+                st.info(doc.page_content[:500] + "...")
